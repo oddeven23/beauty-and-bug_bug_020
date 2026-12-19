@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  background: #f4f6fa;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* While a fake "cookie-bumped" cursor is shown we hide the real pointer icon (purely visual). */
+body.fake-cursor-active,
+body.fake-cursor-active * {
+  cursor: none !important;
+}
+
+/* ---------- shared keyframes ---------- */
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.94) } to { opacity: 1; transform: none } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px) } to { opacity: 1; transform: none } }
+@keyframes slide-down { from { transform: translateY(-120%) } to { transform: translateY(0) } }
+@keyframes shake { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-8px) } 40% { transform: translateX(8px) } 60% { transform: translateX(-5px) } 80% { transform: translateX(5px) } }
+@keyframes pulse-soft { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .35 } 30% { transform: translateY(-4px); opacity: 1 } }
+@keyframes title-rise { 0% { opacity: 0; letter-spacing: .6em; transform: scale(1.12) } 100% { opacity: 1; letter-spacing: .18em; transform: scale(1) } }
+@keyframes toast-pop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.9) } 15% { opacity: 1; transform: translate(-50%, 0) scale(1) } 80% { opacity: 1 } 100% { opacity: 0; transform: translate(-50%, -14px) scale(1) } }
+@keyframes crumb {
+  from { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1 }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.4); opacity: 0 }
+}
+@keyframes wobble { 0%,100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+@keyframes dismiss-left { to { transform: translate(-130%, 40px) rotate(-12deg); opacity: 0 } }
+@keyframes dismiss-right { to { transform: translate(130%, 40px) rotate(12deg); opacity: 0 } }
+@keyframes stack-in { from { opacity: 0; transform: translate(var(--ox), calc(var(--oy) - 60px)) scale(.9) } to { opacity: 1; transform: translate(var(--ox), var(--oy)) scale(1) } }
+@keyframes miss-ripple { from { opacity: .7; transform: translate(-50%, -50%) scale(.2) } to { opacity: 0; transform: translate(-50%, -50%) scale(1.4) } }
+@keyframes join-in { from { opacity: 0; transform: translateX(-16px) } to { opacity: 1; transform: none } }
+@keyframes boss-toast { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.9) } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.05) } 100% { opacity: 0; transform: translate(-50%, -18px) scale(1) } }
+@keyframes ember { from { transform: translateY(0); opacity: .8 } to { transform: translateY(-110vh); opacity: 0 } }
+@keyframes confetti-fall { from { transform: translateY(-10vh) rotate(0); opacity: 1 } to { transform: translateY(110vh) rotate(540deg); opacity: .9 } }
+
+.anim-fade { animation: fade-in .25s ease-out both }
+.anim-pop { animation: pop-in .3s cubic-bezier(.2,.9,.3,1.2) both }
+.anim-slide-up { animation: slide-up .45s cubic-bezier(.2,.8,.2,1) both }
+.anim-shake { animation: shake .45s ease-in-out }
+.anim-bob { animation: bob 2.4s ease-in-out infinite }
+
+.typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #94a3b8; animation: typing 1s infinite }
+.typing-dot:nth-child(2) { animation-delay: .15s }
+.typing-dot:nth-child(3) { animation-delay: .3s }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
